@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZenithCalc | Premium Interactive Calculator</title>
+    <meta name="description" content="A gorgeous glassmorphic calculator featuring Standard & Scientific modes, history log, Web Audio feedback, and responsive layout.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Outfit:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated background layers -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-glow bg-glow-3"></div>
+
+    <main class="app-container">
+        <!-- Main Calculator Interface -->
+        <div class="calculator-card" id="calc-card">
+            <!-- Header bar with configuration controls -->
+            <header class="calc-header">
+                <div class="logo">
+                    <span class="logo-accent">⚡</span> ZenithCalc
+                </div>
+                
+                <div class="controls-group">
+                    <!-- Audio feedback toggle -->
+                    <button class="icon-btn" id="audio-toggle" title="Toggle Sound Feedback" aria-label="Toggle Sound Feedback">
+                        <svg class="icon" viewBox="0 0 24 24" width="20" height="20">
+                            <!-- Sound Wave On Icon -->
+                            <path class="audio-on-path" fill="currentColor" d="M14,3.23V5.29C16.89,6.15 19,8.83 19,12C19,15.17 16.89,17.85 14,18.71V20.77C18.01,19.86 21,16.28 21,12C21,7.72 18.01,4.14 14,3.23M16.5,12C16.5,10.23 15.5,8.71 14,7.97V16C15.5,15.29 16.5,13.77 16.5,12M3,9V15H7L12,20V4L7,9H3Z" />
+                            <!-- Sound Wave Off Icon (hidden by default in CSS) -->
+                            <path class="audio-off-path" fill="currentColor" d="M4.27,3L3,4.27L7.73,9H3V15H7L12,20V13.27L16.25,17.53C15.58,18.04 14.83,18.46 14,18.7V20.77C15.38,20.44 16.63,19.79 17.7,18.9L20.73,21.9L22,20.63L4.27,3M12,4L9.91,6.09L12,8.18V4M19,12C19,13.56 18.5,15 17.65,16.18L19.12,17.65C20.3,16.04 21,14.1 21,12C21,7.72 18.01,4.14 14,3.23V5.29C16.89,6.15 19,8.83 19,12M16.5,12C16.5,11.2 16.12,10.47 15.53,10L16.97,11.43C16.99,11.62 17,11.8 17,12C17,13.12 16.22,14.07 15.17,14.34L16.5,15.67C16.5,15.67 16.5,15.67 16.5,12Z" style="display: none;" />
+                        </svg>
+                    </button>
+
+                    <!-- History Sidebar Toggle -->
+                    <button class="icon-btn" id="history-toggle" title="View History" aria-label="View History">
+                        <svg class="icon" viewBox="0 0 24 24" width="20" height="20">
+                            <path fill="currentColor" d="M13,3A9,9 0 0,0 4,12H1L4.89,15.89L4.9,16L9,12H6A7,7 0 0,1 13,5A7,7 0 0,1 20,12A7,7 0 0,1 13,19C11.07,19 9.32,18.21 8.06,16.94L6.64,18.36C8.27,20 10.5,21 13,21A9,9 0 0,0 22,12A9,9 0 0,0 13,3M12,8V13L16.28,15.54L17,14.33L13.5,12.25V8H12Z" />
+                        </svg>
+                    </button>
+                    
+                    <!-- Theme Toggle -->
+                    <button class="icon-btn" id="theme-toggle" title="Toggle Theme" aria-label="Toggle Theme">
+                        <!-- Sun Icon -->
+                        <svg class="icon theme-sun" viewBox="0 0 24 24" width="20" height="20">
+                            <path fill="currentColor" d="M12,18C11.11,18 10.26,17.8 9.5,17.45C11.56,16.5 13,14.42 13,12C13,9.58 11.56,7.5 9.5,6.55C10.26,6.2 11.11,6 12,6A6,6 0 0,1 18,12A6,6 0 0,1 12,18M20,8.69V4H15.31L12,0.69L8.69,4H4V8.69L0.69,12L4,15.31V20H8.69L12,23.31L15.31,20H20V15.31L23.31,12L20,8.69Z" />
+                        </svg>
+                        <!-- Moon Icon -->
+                        <svg class="icon theme-moon" viewBox="0 0 24 24" width="20" height="20" style="display: none;">
+                            <path fill="currentColor" d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4Z" />
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Mode Selector Switcher -->
+            <div class="mode-tabs">
+                <button class="tab-btn active" data-mode="standard">Standard</button>
+                <button class="tab-btn" data-mode="scientific">Scientific</button>
+            </div>
+
+            <!-- Display Screen Area -->
+            <div class="display-container">
+                <!-- Expression history trace -->
+                <div class="expression-display" id="expression-screen" aria-live="polite"></div>
+                <!-- Main Current Value / Final Result -->
+                <div class="result-display" id="result-screen" aria-live="polite">0</div>
+            </div>
+
+            <!-- Keyboard Layout -->
+            <div class="keyboard" id="keyboard">
+                
+                <!-- Scientific Panel (hidden/shown by class toggle) -->
+                <div class="keypad-panel scientific-panel" id="scientific-keys">
+                    <button class="key sc-key math-fn" data-action="sin">sin</button>
+                    <button class="key sc-key math-fn" data-action="cos">cos</button>
+                    <button class="key sc-key math-fn" data-action="tan">tan</button>
+                    <button class="key sc-key" data-action="pow-2">x²</button>
+                    <button class="key sc-key" data-action="pow-y">xʸ</button>
+                    
+                    <button class="key sc-key math-fn" data-action="asin">sin⁻¹</button>
+                    <button class="key sc-key math-fn" data-action="acos">cos⁻¹</button>
+                    <button class="key sc-key math-fn" data-action="atan">tan⁻¹</button>
+                    <button class="key sc-key math-fn" data-action="sqrt">√</button>
+                    <button class="key sc-key math-fn" data-action="cbrt">³√</button>
+                    
+                    <button class="key sc-key math-fn" data-action="log">log</button>
+                    <button class="key sc-key math-fn" data-action="ln">ln</button>
+                    <button class="key sc-key math-constant" data-val="Math.PI">π</button>
+                    <button class="key sc-key math-constant" data-val="Math.E">e</button>
+                    <button class="key sc-key" data-action="fact">x!</button>
+
+                    <button class="key sc-key" data-val="(">(</button>
+                    <button class="key sc-key" data-val=")">)</button>
+                    <button class="key sc-key" data-val="%">%</button>
+                    <button class="key sc-key" data-action="exp">Exp</button>
+                    <button class="key sc-key" data-action="mod">mod</button>
+                </div>
+
+                <!-- Standard Panel (always visible) -->
+                <div class="keypad-panel standard-panel">
+                    <!-- Row 1 -->
+                    <button class="key action-key" data-action="clear" id="key-clear">C</button>
+                    <button class="key action-key" data-action="backspace" id="key-backspace" title="Backspace">
+                        <svg class="btn-icon" viewBox="0 0 24 24" width="18" height="18">
+                            <path fill="currentColor" d="M22,3H7C6.31,3 5.77,3.35 5.41,3.88L0,12L5.41,20.11C5.77,20.64 6.31,21 7,21H22A2,2 0 0,0 24,19V5A2,2 0 0,0 22,3M22,19H7.4L3,12L7.4,5H22V19M9,8.41L10.41,7L13,9.59L15.59,7L17,8.41L14.41,11L17,13.59L15.59,15L13,12.41L10.41,15L9,13.59L11.59,11L9,8.41Z" />
+                        </svg>
+                    </button>
+                    <button class="key action-key" data-action="negate">+/-</button>
+                    <button class="key op-key" data-op="/" id="key-divide">÷</button>
+
+                    <!-- Row 2 -->
+                    <button class="key num-key" data-val="7">7</button>
+                    <button class="key num-key" data-val="8">8</button>
+                    <button class="key num-key" data-val="9">9</button>
+                    <button class="key op-key" data-op="*" id="key-multiply">×</button>
+
+                    <!-- Row 3 -->
+                    <button class="key num-key" data-val="4">4</button>
+                    <button class="key num-key" data-val="5">5</button>
+                    <button class="key num-key" data-val="6">6</button>
+                    <button class="key op-key" data-op="-" id="key-subtract">−</button>
+
+                    <!-- Row 4 -->
+                    <button class="key num-key" data-val="1">1</button>
+                    <button class="key num-key" data-val="2">2</button>
+                    <button class="key num-key" data-val="3">3</button>
+                    <button class="key op-key" data-op="+" id="key-add">+</button>
+
+                    <!-- Row 5 -->
+                    <button class="key num-key double-width" data-val="0">0</button>
+                    <button class="key num-key" data-val=".">.</button>
+                    <button class="key equals-key" data-action="equals" id="key-equals">=</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sliding History Drawer overlaying/adjacent to Card -->
+        <div class="history-drawer" id="history-drawer">
+            <div class="drawer-header">
+                <h3>Calculation History</h3>
+                <button class="icon-btn" id="close-history" aria-label="Close History">
+                    <svg viewBox="0 0 24 24" width="20" height="20">
+                        <path fill="currentColor" d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z" />
+                    </svg>
+                </button>
+            </div>
+            <div class="history-list" id="history-list">
+                <!-- Dynamically loaded -->
+                <div class="empty-history">No history yet</div>
+            </div>
+            <div class="drawer-footer">
+                <button class="clear-history-btn" id="clear-history">Clear History</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Script loading -->
+    <script src="script.js"></script>
+</body>
+</html>
